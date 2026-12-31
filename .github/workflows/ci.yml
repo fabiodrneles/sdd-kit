@@ -105,7 +105,7 @@ jobs:
         id: lint
         run: echo "version=$(sed -n 's/^GOLANGCI_LINT_VERSION *:= *//p' template/go/Makefile)" >> "$GITHUB_OUTPUT"
       - if: matrix.lang == 'go'
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.lint.outputs.version }}
           install-only: true
@@ -133,7 +133,7 @@ jobs:
         with:
           tool: cargo-llvm-cov
       - if: matrix.lang == 'dotnet'
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
       - name: Adotar o template e rodar o make ci gerado (spec 003 AC-4)
